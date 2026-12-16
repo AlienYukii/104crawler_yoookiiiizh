@@ -89,7 +89,7 @@ def _parse_job(raw: dict, keyword: str) -> dict:
         'experience': raw.get('periodDesc', ''),
         'education':  raw.get('eduDesc', ''),
         'date':       raw.get('appearDate', ''),
-        'url':        raw.get('link', {}).get('job', ''),
+        'url':        (raw.get('link') or {}).get('job', ''),
         'keyword':    keyword,
     }
 
