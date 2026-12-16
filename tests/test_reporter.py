@@ -18,3 +18,16 @@ def test_salary_bucket_boundaries(desc, expected):
     result = _salary_bucket(desc)
 
     assert result == expected
+
+
+@pytest.mark.parametrize('desc, expected', [
+    ('待遇面議', '面議'),
+    ('', '面議'),
+    ('時薪200元', '時薪'),
+    ('年薪600,000元', '5~6萬'),
+    ('月薪40,000~50,000元', '4~5萬'),
+])
+def test_salary_bucket_formats(desc, expected):
+    n_result = _salary_bucket(desc)
+    
+    assert n_result == expected
