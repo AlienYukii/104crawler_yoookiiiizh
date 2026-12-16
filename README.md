@@ -1,5 +1,7 @@
 # 104 每日職缺爬蟲
 
+[![Run Test](https://github.com/AlienYukii/104crawler_yoookiiiizh/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/AlienYukii/104crawler_yoookiiiizh/actions/workflows/test.yml)
+
 每天自動搜尋 104 人力銀行當天更新的 QA／SDET 職缺，整理成可篩選的網頁報告，並用 Telegram 和 Email 通知。
 
 📊 **線上報告**：<https://alienyukii.github.io/104crawler_yoookiiiizh/>
@@ -35,6 +37,7 @@ flowchart LR
 | `config.yaml` | 搜尋條件與通知設定 |
 | `tests/` | pytest 單元測試 |
 | `.github/workflows/daily_crawl.yml` | 每日排程 |
+| `.github/workflows/test.yml` | 自動執行測試 |
 
 ## 在本機執行
 
@@ -82,17 +85,19 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -v
 ```
 
-測試不會連到 104，也不會發送通知。
+測試不會連到 104，也不會發送通知。每次 push 或開 Pull Request 時，GitHub Actions 會自動執行。
 
 | 測試對象 | 測試內容 |
 |---|---|
 | `_location_rank` | 五個優先地區、其他地區、缺少地點 |
 | `_parse_job` | 缺少欄位時的預設值、職缺連結不存在或為 `null` |
+| `_salary_bucket` | 五條分級界線的邊界值，以及面議、時薪、年薪、薪資範圍 |
 
 測試做法：
 
 - **定預期值**：依需求決定結果
 - **參數化測試**：用 `parametrize` 讓同一支測試跑多組資料，每組獨立回報結果
+- **邊界值分析**：每條薪資界線都測「差一點」和「剛好」兩個值
 - **異常資料**：外部 API 的格式無法控制，測試缺少欄位和空值
 
 **測試找到的問題**：職缺連結為 `null` 時，`_parse_job` 會發生例外，使整批職缺都無法存檔和通知。先寫測試重現問題再修正，這支測試也保留下來，防止問題再次發生。
