@@ -36,7 +36,7 @@ def _salary_bucket(desc: str) -> str:
     elif '時薪' in desc:
         return '時薪'
     if avg < 30000: return '3萬以下'
-    if avg < 40000: return '3~4萬'
+    if avg <= 40000: return '3~4萬'
     if avg < 50000: return '4~5萬'
     if avg < 60000: return '5~6萬'
     if avg < 80000: return '6~8萬'
