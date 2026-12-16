@@ -6,6 +6,8 @@
 
 📊 **線上報告**：<https://alienyukii.github.io/104crawler_yoookiiiizh/>
 
+> **目前使用範例資料。** 104 會拒絕自動化請求（HTTP 403），所以 `config.yaml` 的 `source` 設為 `sample`：讀取 `sample_data/jobs.json` 的虛構職缺，不寄 Email、不發 Telegram。
+
 ## 功能
 
 - 依多組關鍵字與地區搜尋，同一個職缺只保留一筆
@@ -35,6 +37,7 @@ flowchart LR
 | `reporter.py` | 薪資分級，產生 HTML 報告 |
 | `notifier.py` | 發送 Telegram 和 Email |
 | `config.yaml` | 搜尋條件與通知設定 |
+| `sample_data/jobs.json` | 虛構的職缺資料，格式比照 104 API |
 | `tests/` | pytest 單元測試 |
 | `.github/workflows/daily_crawl.yml` | 每日排程 |
 | `.github/workflows/test.yml` | 自動執行測試 |
@@ -62,6 +65,7 @@ macOS／Linux 啟動虛擬環境請改用 `source .venv/bin/activate`。
 
 | 設定 | 說明 |
 |---|---|
+| `source` | `sample` 用範例資料；`"104"` 實際連線 104 |
 | `keywords` | 搜尋關鍵字 |
 | `areas` | 搜尋地區，支援台北市、新北市、桃園市、新竹市、新竹縣 |
 | `max_pages` | 每個關鍵字最多抓幾頁 |

@@ -4,6 +4,9 @@
 # ============================================================
 
 search:
+  # sample = 用 sample_data/jobs.json 的假資料（不寄通知）；"104" = 實際連線 104
+  source: sample
+
   keywords:
     - SDET
     - QA

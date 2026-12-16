@@ -85,12 +85,15 @@ def main() -> None:
     save_results(jobs, today)
     save_html(jobs, today, results_dir, config_yaml=config_yaml)
 
-    if jobs:
-        print(f'\n[*] 今日共找到 {len(jobs)} 筆職缺，開始發送通知...')
+    if str(config['search'].get('source', '104')) == 'sample':
+        print('\n[*] 範例資料模式：不寄 Email、不發 Telegram。')
     else:
-        print('\n[*] 今日無新職缺，仍發送通知（空白報告）。')
+        if jobs:
+            print(f'\n[*] 今日共找到 {len(jobs)} 筆職缺，開始發送通知...')
+        else:
+            print('\n[*] 今日無新職缺，仍發送通知（空白報告）。')
+        notify(jobs, config, report_url=REPORT_URL, results_dir=results_dir)
 
-    notify(jobs, config, report_url=REPORT_URL, results_dir=results_dir)
     print('===== 完成 =====')
 
 

@@ -1,0 +1,111 @@
+{
+  "data": [
+    {
+      "jobNo": "sample01",
+      "jobName": "【範例】SDET 工程師",
+      "custName": "範例雲端科技",
+      "jobAddrNoDesc": "台北市內湖區",
+      "salaryDesc": "月薪60,000~80,000元",
+      "periodDesc": "3年以上",
+      "eduDesc": "大學",
+      "link": { "job": "https://example.com/jobs/sample01" },
+      "_keywords": ["SDET", "自動化測試"],
+      "_daysAgo": 0
+    },
+    {
+      "jobNo": "sample02",
+      "jobName": "【範例】QA 工程師",
+      "custName": "範例半導體",
+      "jobAddrNoDesc": "新竹市東區",
+      "salaryDesc": "月薪40,000元",
+      "periodDesc": "1年以上",
+      "eduDesc": "大學",
+      "link": { "job": "https://example.com/jobs/sample02" },
+      "_keywords": ["QA"],
+      "_daysAgo": 0
+    },
+    {
+      "jobNo": "sample03",
+      "jobName": "【範例】軟體測試工程師",
+      "custName": "範例資訊",
+      "jobAddrNoDesc": "桃園市中壢區",
+      "salaryDesc": "待遇面議",
+      "periodDesc": "經歷不拘",
+      "eduDesc": "專科",
+      "link": { "job": "https://example.com/jobs/sample03" },
+      "_keywords": ["軟體測試", "軟體測試工程師", "測試工程師"],
+      "_daysAgo": 0
+    },
+    {
+      "jobNo": "sample04",
+      "jobName": "【範例】自動化測試工程師",
+      "custName": "範例智能",
+      "jobAddrNoDesc": "新竹縣竹北市",
+      "salaryDesc": "年薪900,000元以上",
+      "periodDesc": "2年以上",
+      "eduDesc": "碩士",
+      "link": { "job": "https://example.com/jobs/sample04" },
+      "_keywords": ["自動化測試工程師"],
+      "_daysAgo": 0
+    },
+    {
+      "jobNo": "sample05",
+      "jobName": "【範例】測試工程師（時薪）",
+      "custName": "範例數位",
+      "jobAddrNoDesc": "新北市板橋區",
+      "salaryDesc": "時薪200元",
+      "periodDesc": "經歷不拘",
+      "eduDesc": "高中",
+      "link": { "job": "https://example.com/jobs/sample05" },
+      "_keywords": ["測試工程師"],
+      "_daysAgo": 0
+    },
+    {
+      "jobNo": "sample06",
+      "jobName": "【範例】軟體品質保證工程師（連結是 null）",
+      "custName": "範例系統",
+      "jobAddrNoDesc": "台北市中山區",
+      "salaryDesc": "月薪35,000~38,000元",
+      "periodDesc": "1年以上",
+      "eduDesc": "大學",
+      "link": null,
+      "_keywords": ["軟體品質保證"],
+      "_daysAgo": 0
+    },
+    {
+      "jobNo": "sample07",
+      "jobName": "【範例】品檢軟體工程師（缺地點和薪資）",
+      "custName": "",
+      "jobAddrNoDesc": "",
+      "periodDesc": "",
+      "eduDesc": "",
+      "link": { "job": "https://example.com/jobs/sample07" },
+      "_keywords": ["品檢軟體工程師"],
+      "_daysAgo": 0
+    },
+    {
+      "jobNo": "sample08",
+      "jobName": "【範例】QA 實習生（昨天更新）",
+      "custName": "範例網路",
+      "jobAddrNoDesc": "台北市大安區",
+      "salaryDesc": "月薪29,000元",
+      "periodDesc": "經歷不拘",
+      "eduDesc": "大學",
+      "link": { "job": "https://example.com/jobs/sample08" },
+      "_keywords": ["QA"],
+      "_daysAgo": 1
+    },
+    {
+      "jobNo": "sample09",
+      "jobName": "【範例】SDET 主管（三天前更新）",
+      "custName": "範例金融科技",
+      "jobAddrNoDesc": "新北市新店區",
+      "salaryDesc": "月薪90,000元",
+      "periodDesc": "5年以上",
+      "eduDesc": "大學",
+      "link": { "job": "https://example.com/jobs/sample09" },
+      "_keywords": ["SDET"],
+      "_daysAgo": 3
+    }
+  ]
+}
