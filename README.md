@@ -96,6 +96,7 @@ python -m pytest -v
 | `_location_rank` | 五個優先地區、其他地區、缺少地點 |
 | `_parse_job` | 缺少欄位時的預設值、職缺連結不存在或為 `null` |
 | `_salary_bucket` | 五條分級界線的邊界值，以及面議、時薪、年薪、薪資範圍 |
+| `crawl_all` | 用範例資料測試職缺去重、`today_only` 日期過濾、`source` 設定錯誤時報錯 |
 
 測試做法：
 
