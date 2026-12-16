@@ -30,6 +30,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # 每次執行都是全新環境，先從 gh-pages 抓回舊 CSV，週報和歷史紀錄才有資料
+      - name: Restore previous results
+        shell: bash
+        run: |
+          mkdir -p results
+          git fetch --depth=1 origin gh-pages
+          git archive FETCH_HEAD | tar -x -C results
+
       - name: Run crawler
         env:
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
