@@ -1,6 +1,8 @@
+import json
 import time
 import urllib.parse
 from datetime import datetime, timezone, timedelta
+from pathlib import Path
 
 from curl_cffi import requests as cf_requests
 
@@ -15,9 +17,14 @@ AREA_CODES = {
 SEARCH_PAGE = 'https://www.104.com.tw/jobs/search/'
 API_URL     = 'https://www.104.com.tw/jobs/search/api/jobs'
 TAIPEI_TZ   = timezone(timedelta(hours=8))
+SAMPLE_PATH = Path(__file__).parent / 'sample_data' / 'jobs.json'
 
 # 嘗試多個版本，若前一個被擋就換下一個
-_IMPERSONATE_VERSIONS = ['chrome131', 'chrome124', 'chrome110']
+_IMPERSONATE_VERSIONS = ['chrome154', 'chrome131', 'chrome124', 'chrome110']
+
+
+class CrawlError(RuntimeError):
+    """請求失敗而且沒有任何結果。要和「查得到、只是今天沒職缺」分開。"""
 
 
 def today_taipei() -> str:
@@ -94,43 +101,70 @@ def _parse_job(raw: dict, keyword: str) -> dict:
     }
 
 
+def _sample_page(keyword: str, page: int, today: str) -> list[dict]:
+    """
+    範例資料版的 _fetch_page，只有第 1 頁有資料。
+    appearDate 用 _daysAgo 從 today 往回推，範例資料才不會過期。
+    """
+    if page > 1:
+        return []
+    base = datetime.strptime(today, '%Y%m%d')
+    rows = json.loads(SAMPLE_PATH.read_text(encoding='utf-8'))['data']
+    return [
+        {**raw, 'appearDate': (base - timedelta(days=raw['_daysAgo'])).strftime('%Y%m%d')}
+        for raw in rows
+        if keyword in raw['_keywords']
+    ]
+
+
+def _connect(keyword: str, area_param: str) -> cf_requests.Session:
+    # 依序嘗試不同 Chrome 版本
+    for ver in _IMPERSONATE_VERSIONS:
+        session = _make_session(ver)
+        # 用第一個關鍵字的第一頁測試連線
+        if _fetch_page(session, keyword, area_param, 1) is not None:
+            print(f'[*] 使用 impersonate={ver} 成功')
+            return session
+        print(f'[!] impersonate={ver} 被擋，嘗試下一版本...')
+        time.sleep(2)
+
+    raise CrawlError('所有 curl_cffi 版本均被擋，無法爬取資料')
+
+
 def crawl_all(config: dict) -> list[dict]:
     search     = config['search']
     keywords   = search['keywords']
     area_param = _build_area_param(search.get('areas', []))
     max_pages  = search.get('max_pages', 3)
     today_only = search.get('today_only', True)
+    source     = str(search.get('source', '104'))   # YAML 的 104 沒加引號會變成數字
     today      = today_taipei()
 
     seen_ids: set[str] = set()
     all_jobs:  list[dict] = []
 
-    # 依序嘗試不同 Chrome 版本
-    session = None
-    for ver in _IMPERSONATE_VERSIONS:
-        s = _make_session(ver)
-        # 用第一個關鍵字的第一頁測試連線
-        test = _fetch_page(s, keywords[0], area_param, 1)
-        if test is not None:
-            session = s
-            print(f'[*] 使用 impersonate={ver} 成功')
-            break
-        print(f'[!] impersonate={ver} 被擋，嘗試下一版本...')
-        time.sleep(2)
+    if source == 'sample':
+        print('[*] 使用範例資料，不連線到 104')
+        fetch = lambda kw, pg: _sample_page(kw, pg, today)
+        pause = lambda _: None
+    elif source == '104':
+        session = _connect(keywords[0], area_param)
+        fetch = lambda kw, pg: _fetch_page(session, kw, area_param, pg)
+        pause = time.sleep
+    else:
+        raise ValueError(f'search.source 只能是 sample 或 104，收到 {source!r}')
 
-    if session is None:
-        print('[!] 所有 curl_cffi 版本均被擋，無法爬取資料')
-        return []
+    failed_keywords: list[str] = []
 
-    # 正式爬取（第一個關鍵字第一頁已測試過，直接納入）
     for keyword in keywords:
         print(f'[*] 搜尋: {keyword}')
         kw_count = 0
 
         for pg in range(1, max_pages + 1):
-            raw_list = _fetch_page(session, keyword, area_param, pg)
+            raw_list = fetch(keyword, pg)
             if raw_list is None:
                 print(f'  [!] 請求失敗，跳過 keyword={keyword}')
+                failed_keywords.append(keyword)
                 break
             if not raw_list:
                 break
@@ -150,9 +184,12 @@ def crawl_all(config: dict) -> list[dict]:
             if today_only and not page_had_today:
                 break
 
-            time.sleep(1)
+            pause(1)
 
         print(f'    → 今日新增 {kw_count} 筆 (累計去重 {len(all_jobs)} 筆)')
-        time.sleep(0.5)
+        pause(0.5)
+
+    if failed_keywords and not all_jobs:
+        raise CrawlError(f'{len(failed_keywords)} 個關鍵字請求失敗，而且沒有抓到任何職缺')
 
     return all_jobs
